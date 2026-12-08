@@ -1,6 +1,4 @@
 [![license](https://img.shields.io/github/license/plus3it/trellix-agent-formula.svg)](./LICENSE)
-[![Travis-CI Build Status](https://travis-ci.org/plus3it/trellix-agent-formula.svg)](https://travis-ci.org/plus3it/trellix-agent-formula)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/plus3it/trellix-agent-formula?branch=master&svg=true)](https://ci.appveyor.com/project/plus3it/trellix-agent-formula)
 
 # trellix-agent-formula
 
@@ -103,45 +101,6 @@ trellix-agent:
     source_hash: https://S3BUCKET.F.Q.D.N/trellix/linux/trellix-agent/dev/install.sh.SHA512
 ```
 
-### `trellix-agent:lookup:keystore_directory`
-
-The `keystore_directory` parameter is the directory where Trellix SSL keyfiles
-are stored on the system.
-
->**Required**: `False`
->
->**Default**: `/opt/Trellix/cma/scratch/keystore`
-
-**Example**:
-
-```yaml
-trellix-agent:
-  lookup:
-    keystore_directory: /opt/Trellix/cma/scratch/keystore
-```
-
-### `trellix-agent:lookup:key_files`
-
-The `key_files` parameter is a list of key files to look for, in the
-`keystore_directory`. If any of these files are found, the formula assumes the
-Trellix Agent is already installed and the install is skipped.
-
->**Required**: `False`
->
->**Default**: _See example below_
-
-**Example**:
-
-```yaml
-trellix-agent:
-  lookup:
-    key_files:
-      - agentprvkey.bin
-      - agentpubkey.bin
-      - serverpubkey.bin
-      - serverreqseckey.bin
-```
-
 ### `trellix-agent:lookup:rpms`
 
 The `rpms` parameter is a list of RPMs to look for. If any of these packages
@@ -158,7 +117,7 @@ trellix-agent:
   lookup:
     rpms:
       - MFEcma
-      - MFErt
+      - MFErt.i686
 ```
 
 ### `trellix-agent:lookup:client_in_ports`
@@ -195,4 +154,21 @@ trellix-agent:
   lookup:
     client_in_sources:
       - 0.0.0.0/0
+```
+
+### `trellix-agent:lookup:installer_opts`
+
+The `installer_opts` parameter is the options string passed to the
+`install.sh` installer script.
+
+>**Required**: `False`
+>
+>**Default**: `-i`
+
+**Example**:
+
+```yaml
+trellix-agent:
+  lookup:
+    installer_opts: '-i -r'
 ```
