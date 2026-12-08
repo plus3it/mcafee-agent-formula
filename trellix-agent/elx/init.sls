@@ -1,5 +1,5 @@
 #
-# This salt state installs Trellix Agent dependencies, configures iptables, and
+# This salt state installs Trellix Agent dependencies, configures firewalld, and
 # runs a downloaded copy of ePO server's exported install.sh. The `install.sh`
 # file is a pre-configured, self-installing SHell ARchive. The SHAR installs
 # the MFEcma and MFErt RPMs, service configuration (XML) files and SSL keys
