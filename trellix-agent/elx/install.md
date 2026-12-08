@@ -17,7 +17,7 @@ steps):
     1.  Add the necessary exceptions to the in-memory rule-sets:
 
         ```shell
-        iptables -A <CHAIN> -p tcp -m tcp --dport <AgentWakupPort> -m comment --comment "Trellix Agent" -j ACCEPT
+        iptables -A <CHAIN> -p tcp -m tcp --dport <AgentWakeupPort> -m comment --comment "Trellix Agent" -j ACCEPT
         ```
 
         **Note:** If iptables implements default-deny by having a catch-all
@@ -29,13 +29,13 @@ steps):
         rule-sets to disk.
 
 4.  Use the `cmdagent` (default install location is `/opt/Trellix/cma/bin`) to
-    initiate  and verify agent/server communications. Execute:
+    initiate and verify agent/server communications. Execute:
 
     ```shell
     /opt/Trellix/cma/bin/cmdagent -P -E -C -F
     ```
 
-    If this is not done, the client will need to wait for an ePO neetwork scan
+    If this is not done, the client will need to wait for an ePO network scan
     to discover the client. This may result in unacceptable delays for
     ePO-based enforcement actions to begin.
 
