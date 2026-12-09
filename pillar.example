@@ -36,16 +36,6 @@ trellix-agent:
     #
     #############################################################
 
-    # Directory where Trellix SSL keyfiles are stored
-    #keystore_directory: /opt/Trellix/cma/scratch/keystore
-
-    # List of keyfiles to look for
-    #key_files:
-    #  - agentprvkey.bin
-    #  - agentpubkey.bin
-    #  - serverpubkey.bin
-    #  - serverreqseckey.bin
-
     # List of RPMs to look for
     #rpms:
     #  - MFEcma
@@ -56,8 +46,8 @@ trellix-agent:
     #  - 8591
 
     # List of source CIDRs to allow for the inbound ports
-    #client_in_ports:
+    #client_in_sources:
     #  - 0.0.0.0/0
 
     # Options to pass to installer script
-    # installer_opts: '-i -r'
+    #installer_opts: '-i -r'
